@@ -2,55 +2,199 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Phone Directory</title>
 <style>
-body{
-  font-family: Arial, sans-serif;
-  margin: 20px;
-  background: #f5f7fb;
+:root {
+  --bg: #f4f7ff;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --border: #dbe3f4;
+  --row-hover: #f8fbff;
 }
-h2{
-  text-align:center;
+
+* {
+  box-sizing: border-box;
 }
-table{
-  width:100%;
-  border-collapse: collapse;
-  background:white;
+
+body {
+  font-family: "Segoe UI", "Noto Sans Bengali", Arial, sans-serif;
+  margin: 0;
+  padding: 28px 16px;
+  color: var(--text);
+  background: radial-gradient(circle at top, #eef4ff, var(--bg) 42%);
 }
-th, td{
-  border:1px solid #ddd;
-  padding:10px;
-  text-align:left;
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.directory-card {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.12);
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  padding: 28px 20px 20px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.small {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.table-wrap {
+  padding: 0 16px 16px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
   vertical-align: top;
 }
-th{
-  background:#2c3e50;
-  color:white;
+
+th {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.2px;
 }
-a{
-  color:#0077ff;
-  text-decoration:none;
-  display:block;
-  margin:2px 0;
+
+tr:not(:last-child) td {
+  border-bottom: 1px solid #edf2ff;
 }
-a:hover{
-  text-decoration:underline;
+
+tr:hover td {
+  background: var(--row-hover);
 }
-.small{
-  font-size:12px;
-  color:#555;
+
+td:first-child {
+  width: 42%;
+  font-weight: 600;
+  color: #1e293b;
 }
+
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  margin: 4px 8px 4px 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  transition: all 0.2s ease;
+}
+
+a::before {
+  content: "📞";
+  margin-right: 6px;
+}
+
+a:hover {
+  background: #dbeafe;
+  border-color: #bfdbfe;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 16px 8px;
+  }
+
+  .header {
+    padding: 20px 12px 16px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .table-wrap {
+    padding: 0 8px 8px;
+  }
+
+  th,
+  td {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  td:first-child {
+    width: 46%;
+  }
+
+  a {
+    margin: 4px 4px 4px 0;
+    padding: 5px 8px;
+  }
+}
+
 @media print {
-  body{background:white;}
-  a{color:black; text-decoration:none;}
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .directory-card {
+    box-shadow: none;
+    border: 0;
+  }
+
+  .table-wrap {
+    padding: 0;
+    overflow: visible;
+  }
+
+  a {
+    color: #000;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
 }
 </style>
 </head>
 <body>
 
-<h2>📞 Phone Directory (Clickable)</h2>
-<p class="small" style="text-align:center;">Click a number to dial (works on mobile / supported apps)</p>
+<div class="container">
+<div class="directory-card">
+<div class="header">
+<h1>📞 Phone Directory</h1>
+<p class="small">Click a number to dial (works on mobile / supported apps)</p>
+</div>
 
+<div class="table-wrap">
 <table>
 <tr>
 <th>Name</th>
@@ -125,6 +269,9 @@ a:hover{
 <tr><td>জে হাসান জাঙ্গালিয়া</td><td><a href="tel:01518962340">01518-962340</a></td></tr>
 
 </table>
+</div>
+</div>
+</div>
 
 </body>
 </html>
